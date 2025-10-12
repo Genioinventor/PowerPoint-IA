@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PowerPoint</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div id="lobby" class="lobby-container">
+        <header class="lobby-header">
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <h1>Mis Proyectos</h1>
+            </div>
+            <div class="header-right-lobby">
+                <div id="aiLimitIndicator" class="ai-limit-indicator">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    <span id="aiLimitText">30/30</span>
+                </div>
+                <button class="btn-primary" onclick="createAndEnterNewProject()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Nuevo Proyecto
+                </button>
+            </div>
+        </header>
+        <div class="lobby-content">
+            <div id="projectsList" class="projects-grid">
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+        <header class="header">
+            <div class="header-left">
+                <button id="backToLobby" class="btn-icon" onclick="goBackToLobby()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                </button>
+                <button id="toggleSidebar" class="btn-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="logo">
+                    <div class="logo-icon">AI</div>
+                    <h1>Presentación</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="saveBtn" class="btn-secondary btn-save">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17,21 17,13 7,13 7,21"></polyline>
+                        <polyline points="7,3 7,8 15,8"></polyline>
+                    </svg>
+                    Guardar
+                </button>
+                <button id="settingsBtn" class="btn-secondary">
+                    ⚙️
+                </button>
+                <button id="presentBtn" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                    </svg>
+                    Presentar
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-tabs">
+                    <button class="tab-btn active" data-tab="ai">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        IA Asistente
+                    </button>
+                    <button class="tab-btn" data-tab="design">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="13.5" cy="6.5" r=".5"></circle>
+                            <circle cx="17.5" cy="10.5" r=".5"></circle>
+                            <circle cx="8.5" cy="7.5" r=".5"></circle>
+                            <circle cx="6.5" cy="12.5" r=".5"></circle>
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                        </svg>
+                        Diseño
+                    </button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="ai-tab" class="tab-panel active">
+                        <div class="ai-section">
+                            <h3>Asistente IA</h3>
+                            <textarea id="aiPrompt" placeholder="Dime qué necesitas y lo haré...
+
+
+• By DevCenter
+"></textarea>
+                            <button id="generateBtn" class="btn-ai">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                                Enviar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="design-tab" class="tab-panel">
+                        <div class="design-section">
+                            <h3>Fondo</h3>
+                            <div class="background-grid">
+                                <div class="bg-option white active" data-bg="white"></div>
+                                <div class="bg-option gradient-blue" data-bg="gradient-blue"></div>
+                                <div class="bg-option gradient-purple" data-bg="gradient-purple"></div>
+                                <div class="bg-option gradient-green" data-bg="gradient-green"></div>
+                                <div class="bg-option gradient-orange" data-bg="gradient-orange"></div>
+                                <div class="bg-option gradient-red" data-bg="gradient-red"></div>
+                                <div class="bg-option gradient-pink" data-bg="gradient-pink"></div>
+                                <div class="bg-option dark" data-bg="dark"></div>
+                                <div class="bg-option black" data-bg="black"></div>
+                            </div>
+                        </div>
+
+                        <div class="design-section">
+                            <h3>Diseño</h3>
+                            <div class="layout-options">
+                                <button class="layout-btn active" data-layout="title-content">
+                                    <span class="layout-icon">📄</span>
+                                    Título y Contenido
+                                </button>
+                                <button class="layout-btn" data-layout="title-only">
+                                    <span class="layout-icon">📝</span>
+                                    Solo Título
+                                </button>
+                                <button class="layout-btn" data-layout="content-only">
+                                    <span class="layout-icon">📋</span>
+                                    Solo Contenido
+                                </button>
+                                <button class="layout-btn" data-layout="two-column">
+                                    <span class="layout-icon">📊</span>
+                                    Dos Columnas
+                                </button>
+                                <button class="layout-btn" data-layout="image-left">
+                                    <span class="layout-icon">🖼️</span>
+                                    Imagen Izquierda
+                                </button>
+                                <button class="layout-btn" data-layout="image-right">
+                                    <span class="layout-icon">🖼️</span>
+                                    Imagen Derecha
+                                </button>
+                                <button class="layout-btn" data-layout="image-background">
+                                    <span class="layout-icon">🌄</span>
+                                    Imagen Fondo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="editor-area">
+                <div class="slide-navigation">
+                    <div id="slideList" class="slide-list">
+                    </div>
+                    <button id="addSlideBtn" class="add-slide-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="slide-editor">
+                    <div class="editor-toolbar">
+                        <span class="toolbar-title">Editor de Slides</span>
+                        <div class="toolbar-actions">
+                            <button id="addSlideToolbarBtn" class="btn-icon" title="Añadir Diapositiva">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                            <button id="deleteSlideBtn" class="btn-icon" title="Eliminar Diapositiva">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3,6 5,6 21,6"></polyline>
+                                    <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+                                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                                </svg>
+                            </button>
+                            <button id="addImageBtn" class="btn-icon" title="Añadir Imagen" style="display: none;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21,15 16,10 5,21"></polyline>
+                                </svg>
+                            </button>
+                            <button id="transitionsBtn" class="btn-icon" title="Transiciones">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 12h3m3-9v3m9 3h3M7.8 7.8l-2.2-2.2M7.8 16.2l-2.2 2.2M16.2 7.8l2.2-2.2M16.2 16.2l2.2 2.2"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                            <button id="downloadVideoBtn" class="btn-icon" title="Descargar Video">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="slide-canvas">
+                        <div id="currentSlide" class="slide-preview">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="presentationMode" class="presentation-mode hidden">
+        <div class="presentation-controls">
+            <div class="slide-counter">
+                <span id="slideCounter">1 / 2</span>
+            </div>
+            <div class="control-buttons">
+                <button id="prevSlide" class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                </button>
+                <button id="nextSlide" class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9,18 15,12 9,6"></polyline>
+                    </svg>
+                </button>
+                <button id="fullscreenBtn" class="control-btn" title="Pantalla Completa">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                    </svg>
+                </button>
+                <button id="zoomOutBtn" class="control-btn" title="Zoom -">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                </button>
+                <button id="zoomInBtn" class="control-btn" title="Zoom +">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                </button>
+                <button id="exitPresentation" class="control-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="presentationSlide" class="presentation-slide">
+        </div>
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Configuración de Guardado</h2>
+                <button id="closeModal" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-option">
+                    <label class="radio-label">
+                        <input type="radio" name="saveMode" value="manual" id="manualSave">
+                        <span class="radio-custom"></span>
+                        <div class="option-text">
+                            <strong>Manual</strong>
+                            <p>Debes presionar el botón de guardar</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="setting-option">
+                    <label class="radio-label">
+                        <input type="radio" name="saveMode" value="auto" id="autoSave" checked>
+                        <span class="radio-custom"></span>
+                        <div class="option-text">
+                            <strong>Automático</strong>
+                            <p>Se guarda cada 3 segundos</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="transitionsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✨ Transiciones de Diapositivas</h2>
+                <button id="closeTransitionsModal" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-option">
+                    <label class="radio-label">
+                        <input type="radio" name="transitionType" value="none" id="transitionNone" checked>
+                        <span class="radio-custom"></span>
+                        <div class="option-text">
+                            <strong>Sin Transición</strong>
+                            <p>Cambio instantáneo entre diapositivas</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="setting-option">
+                    <label class="radio-label">
+                        <input type="radio" name="transitionType" value="fade" id="transitionFade">
+                        <span class="radio-custom"></span>
+                        <div class="option-text">
+                            <strong>Desvanecer</strong>
+                            <p>Transición suave de opacidad</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="setting-option">
+                    <label class="radio-label">
+                        <input type="radio" name="transitionType" value="slide" id="transitionSlide">
+                        <span class="radio-custom"></span>
+                        <div class="option-text">
+                            <strong>Deslizar</strong>
+                            <p>Desliza de derecha a izquierda</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="setting-option">
+                    <label class="radio-label">
+                        <input type="radio" name="transitionType" value="zoom" id="transitionZoom">
+                        <span class="radio-custom"></span>
+                        <div class="option-text">
+                            <strong>Zoom</strong>
+                            <p>Efecto de acercamiento</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div id="videoProgressModal" class="modal hidden">
+        <div class="modal-content video-progress-content">
+            <div class="modal-header">
+                <h2>🎬 Generando Video</h2>
+            </div>
+            <div class="modal-body">
+                <div class="progress-info">
+                    <div class="progress-text">
+                        <span id="progressStatus">Iniciando...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="videoProgressBar" class="video-progress-fill"></div>
+                    </div>
+                </div>
+                <div id="downloadVideoSection" class="download-section hidden">
+                    <p class="success-message">¡Video generado exitosamente!</p>
+                    <button id="downloadVideoNow" class="btn-primary btn-download">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7,10 12,15 17,10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Descargar Video
+                    </button>
+                    <button id="closeVideoModal" class="btn-secondary">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
