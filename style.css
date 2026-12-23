@@ -2148,3 +2148,67 @@ select {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Copper details: frames, rules and step numerals. Red stays the main action color. */
+:root {
+    --copper: #8a5a3e;
+    --copper-line: color-mix(in srgb, #8a5a3e 58%, transparent);
+    --copper-soft: color-mix(in srgb, #8a5a3e 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --copper: #c99578;
+        --copper-line: color-mix(in srgb, #c99578 55%, transparent);
+        --copper-soft: color-mix(in srgb, #c99578 12%, transparent);
+    }
+}
+.lobby-header, .header {
+    border-bottom: 1px solid var(--copper-line) !important;
+}
+.logo-icon {
+    outline: 2px solid var(--copper) !important;
+    outline-offset: 2px;
+}
+.logo h1 {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--text-primary) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--copper) !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: 7px !important;
+}
+.ai-limit-indicator {
+    border: 1px solid var(--copper-line) !important;
+    color: var(--copper) !important;
+    background: var(--copper-soft) !important;
+}
+.btn-icon {
+    border-color: var(--copper-line) !important;
+}
+.btn-icon:hover {
+    border-color: var(--copper) !important;
+    color: var(--copper) !important;
+}
+.layout-icon {
+    border: 1px solid var(--copper-line) !important;
+    border-radius: 10px;
+    color: var(--copper) !important;
+    background: var(--copper-soft) !important;
+}
+.layout-btn.active, .slide-thumbnail.active, .tab-btn.active {
+    border-color: var(--copper) !important;
+    box-shadow: 0 0 0 1px var(--copper-line) !important;
+}
+.slide-number {
+    color: var(--copper) !important;
+}
+.slide-canvas {
+    border: 1px solid var(--copper-line) !important;
+}
+.project-card {
+    border-top: 2px solid var(--copper) !important;
+}
+.project-card:hover {
+    border-color: var(--copper) !important;
+}
