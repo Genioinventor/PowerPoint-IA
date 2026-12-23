@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI PowerPoint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
@@ -59,22 +62,22 @@
                 </div>
             </div>
             <div class="header-right">
-                <button id="saveBtn" class="btn-secondary btn-save">
+                <button id="saveBtn" class="btn-secondary btn-save" aria-label="Guardar">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                         <polyline points="17,21 17,13 7,13 7,21"></polyline>
                         <polyline points="7,3 7,8 15,8"></polyline>
                     </svg>
-                    Guardar
+                    <span>Guardar</span>
                 </button>
-                <button id="settingsBtn" class="btn-secondary">
+                <button id="settingsBtn" class="btn-secondary" aria-label="Configuración">
                     ⚙️
                 </button>
-                <button id="presentBtn" class="btn-primary">
+                <button id="presentBtn" class="btn-primary" aria-label="Presentar">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polygon points="5,3 19,12 5,21 5,3"></polygon>
                     </svg>
-                    Presentar
+                    <span>Presentar</span>
                 </button>
             </div>
         </header>
