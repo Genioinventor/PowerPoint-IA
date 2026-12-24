@@ -657,13 +657,13 @@ async function downloadVideo() {
             
             const backgrounds = {
                 'white': '#ffffff',
-                'gradient-blue': 'linear-gradient(135deg, #60a5fa, #3b82f6)',
-                'gradient-purple': 'linear-gradient(135deg, #a78bfa, #8b5cf6)',
-                'gradient-green': 'linear-gradient(135deg, #34d399, #10b981)',
-                'gradient-orange': 'linear-gradient(135deg, #fb923c, #f97316)',
-                'gradient-red': 'linear-gradient(135deg, #f87171, #ef4444)',
-                'gradient-pink': 'linear-gradient(135deg, #f9a8d4, #ec4899)',
-                'dark': '#1e293b',
+                'gradient-blue': 'linear-gradient(135deg, #6db8ff, #6db8ff)',
+                'gradient-purple': 'linear-gradient(135deg, #6db8ff, #6db8ff)',
+                'gradient-green': 'linear-gradient(135deg, #1f66a8, #1f66a8)',
+                'gradient-orange': 'linear-gradient(135deg, #c99578, #b3261e)',
+                'gradient-red': 'linear-gradient(135deg, #ff7b70, #ff6257)',
+                'gradient-pink': 'linear-gradient(135deg, #d5dce4, #ff6257)',
+                'dark': '#192331',
                 'black': '#000000'
             };
             
